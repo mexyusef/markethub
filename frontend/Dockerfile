@@ -1,0 +1,20 @@
+# Use Node.js 18 Alpine image
+FROM oven/bun:1-alpine
+
+# Set work directory
+WORKDIR /app
+
+# Copy package files
+COPY package.json bun.lockb* ./
+
+# Install dependencies
+RUN bun install
+
+# Copy project files
+COPY . .
+
+# Expose port
+EXPOSE 3000
+
+# Start development server
+CMD ["bun", "run", "dev", "--host", "0.0.0.0"]
